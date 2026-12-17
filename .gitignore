@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 虚拟环境
+.venv/
+venv/
+.env
+
+# 构建产物
+*.egg-info/
+dist/
+build/
+
+# 测试 / 类型检查缓存
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 其他
+.DS_Store
+
+# 本地编辑器和其他虚拟环境
+.idea/
+.venv*/
+.coverage

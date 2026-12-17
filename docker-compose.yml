@@ -1,0 +1,28 @@
+# 知库 KnowBase —— 本地依赖（Postgres+pgvector / Redis）
+# 启动：docker compose up -d
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: knowbase-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: knowbase
+      POSTGRES_PASSWORD: knowbase
+      POSTGRES_DB: knowbase
+    ports:
+      - "127.0.0.1:5433:5432" # 本机 5433 → 容器 PostgreSQL 5432
+    volumes:
+      - knowbase-pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    container_name: knowbase-redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379" # 宿主机 6379 → 容器 6379
+    volumes:
+      - knowbase-redisdata:/data
+
+volumes:
+  knowbase-pgdata:
+  knowbase-redisdata:

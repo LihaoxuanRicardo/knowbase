@@ -1,0 +1,25 @@
+# 只用于合成数据测试，与正常开发服务分开，不挂载任何现有数据目录。
+services:
+  postgres-test:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: knowbase
+      POSTGRES_PASSWORD: knowbase_test
+      POSTGRES_DB: knowbase_test
+    ports:
+      - '127.0.0.1:55439:5432'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U knowbase -d knowbase_test']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  redis-test:
+    image: redis:7
+    command: ['redis-server', '--save', '', '--appendonly', 'no']
+    ports:
+      - '127.0.0.1:56389:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 2s
+      timeout: 3s
+      retries: 30

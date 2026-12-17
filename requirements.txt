@@ -1,0 +1,16 @@
+# KnowBase 依赖；Python 3.11+，建议使用独立虚拟环境。
+fastapi==0.146.0
+uvicorn[standard]==0.54.0
+langchain==1.4.6
+langgraph==1.2.16
+langchain-openai==1.7.2
+sqlalchemy[asyncio]==2.1.5
+alembic==1.20.0
+psycopg[binary]==3.3.6
+pgvector==0.5.1
+redis==8.1.0
+pydantic-settings==2.16.0
+pytest==9.1.1
+httpx==0.28.1
+pypdf==6.21.1
+python-multipart==0.0.32
