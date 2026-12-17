@@ -1,5 +1,7 @@
 # KnowBase
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 **Local-First Personal Knowledge & Research Agent for Markdown / Obsidian Notes**
 
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
