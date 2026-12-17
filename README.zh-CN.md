@@ -21,7 +21,7 @@ flowchart LR
     Client["Client / Swagger UI"] --> API["FastAPI Gateway<br/>(Bearer Auth & Redis Rate Limit)"]
     API --> Ingest["Ingestion Pipeline<br/>(Markdown Chunking + SHA-256)"]
     Ingest --> PG[("PostgreSQL + pgvector<br/>(Documents, Chunks, Jobs)")]
-    API --> QA["Q&A & Streaming SSE<br/>(Hybrid Search + RRF)"]
+    API --> QA["Grounded Q&A / SSE<br/>(Hybrid Search + RRF)"]
     QA --> PG
     API --> Agent["LangGraph Research Agent<br/>(Budget & Trace Guardrails)"]
     Agent -->|"search_knowledgebase<br/>query_structured"| PG
@@ -79,6 +79,17 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
 交互式 Swagger UI 位于 `http://127.0.0.1:8000/docs`（若配置了 `API_TOKEN`，请求需携带 `Authorization: Bearer <API_TOKEN>`）。
+
+### 启动前端工作台（可选）
+
+项目内置轻量级 React + TypeScript 前端（`frontend/`），默认英文界面并支持一键切换中文，提供知识库上传与切分预览、带可点击引用抽屉的 SSE 流式问答以及 LangGraph 研究轨迹面板：
+
+```bash
+cd frontend
+npm install
+npm run dev
+# 浏览器打开 http://127.0.0.1:5173（自动将 /api 与 /healthz 代理到 127.0.0.1:8000）
+```
 
 ---
 

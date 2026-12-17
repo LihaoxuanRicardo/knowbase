@@ -21,7 +21,7 @@ flowchart LR
     Client["Client / Swagger UI"] --> API["FastAPI Gateway<br/>(Bearer Auth & Redis Rate Limit)"]
     API --> Ingest["Ingestion Pipeline<br/>(Markdown Chunking + SHA-256)"]
     Ingest --> PG[("PostgreSQL + pgvector<br/>(Documents, Chunks, Jobs)")]
-    API --> QA["Q&A & Streaming SSE<br/>(Hybrid Search + RRF)"]
+    API --> QA["Grounded Q&A / SSE<br/>(Hybrid Search + RRF)"]
     QA --> PG
     API --> Agent["LangGraph Research Agent<br/>(Budget & Trace Guardrails)"]
     Agent -->|"search_knowledgebase<br/>query_structured"| PG
@@ -79,6 +79,17 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
 Interactive Swagger UI is available at `http://127.0.0.1:8000/docs` (requires `Authorization: Bearer <API_TOKEN>` if `API_TOKEN` is configured).
+
+### Launch Web UI (Optional)
+
+A lightweight React + TypeScript frontend (`frontend/`) provides Knowledge Base upload & chunk preview, streaming Q&A with a clickable citation drawer, and a LangGraph execution trace viewer:
+
+```bash
+cd frontend
+npm install
+npm run dev
+# Open http://127.0.0.1:5173 (proxies /api and /healthz to 127.0.0.1:8000)
+```
 
 ---
 
